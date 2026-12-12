@@ -88,6 +88,7 @@ export default function Catalogo() {
   const terminoCompat = busquedaCompat.trim().toLowerCase()
   const productosFiltrados = esAccesorios && terminoCompat.length >= 2
     ? productos.filter((p) =>
+        p.nombre?.toLowerCase().includes(terminoCompat) ||
         (p.producto_variantes ?? []).some(
           (v) => v.stock > 0 && v.modelo_compatible?.toLowerCase().includes(terminoCompat)
         )
