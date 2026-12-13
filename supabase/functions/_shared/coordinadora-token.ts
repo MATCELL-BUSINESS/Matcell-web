@@ -20,18 +20,19 @@ function getConfig() {
   const baseUrl = isSandbox
     ? 'https://api-test.coordinadora.tech'
     : 'https://api.coordinadora.tech'
-  return { clientId, clientSecret, authUrl, baseUrl }
+  const cacheId = isSandbox ? 1 : 2   // fila distinta por ambiente
+  return { clientId, clientSecret, authUrl, baseUrl, cacheId }
 }
 
 /** Devuelve un JWT válido (desde caché o renovado). Solo para uso interno de otras Edge Functions. */
 export async function getCoordinadoraToken(): Promise<{ token: string; baseUrl: string }> {
-  const { clientId, clientSecret, authUrl, baseUrl } = getConfig()
+  const { clientId, clientSecret, authUrl, baseUrl, cacheId } = getConfig()
 
   // Verificar caché (renueva si quedan menos de 5 min)
   const { data: cached } = await sb
     .from('coordinadora_token')
     .select('token, expires_at')
-    .eq('id', 1)
+    .eq('id', cacheId)
     .maybeSingle()
 
   if (cached && new Date(cached.expires_at) > new Date(Date.now() + 5 * 60_000)) {
@@ -61,6 +62,6 @@ export async function getCoordinadoraToken(): Promise<{ token: string; baseUrl: 
   const expiresIn: number = data.expires_in ?? 3600
   const expiresAt = new Date(Date.now() + expiresIn * 1000).toISOString()
 
-  await sb.from('coordinadora_token').upsert({ id: 1, token, expires_at: expiresAt })
+  await sb.from('coordinadora_token').upsert({ id: cacheId, token, expires_at: expiresAt })
   return { token, baseUrl }
 }
