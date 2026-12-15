@@ -1,11 +1,12 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import './AuthForm.css'
 
 export default function Registro() {
   const { signUp } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
 
   const [nombre, setNombre] = useState('')
   const [email, setEmail] = useState('')
@@ -19,8 +20,13 @@ export default function Registro() {
     setError(null)
     setEnviando(true)
     try {
-      await signUp({ email, password, nombre })
-      setRegistroExitoso(true)
+      const data = await signUp({ email, password, nombre })
+      if (data?.session) {
+        const destino = location.state?.from ?? '/'
+        navigate(destino, { replace: true })
+      } else {
+        setRegistroExitoso(true)
+      }
     } catch (err) {
       if (err.message?.includes('already registered')) {
         setError('Ya existe una cuenta con ese correo. Intenta iniciar sesión.')
@@ -28,6 +34,8 @@ export default function Registro() {
         setError('La contraseña debe tener al menos 6 caracteres.')
       } else if (err.code === 'over_email_send_rate_limit') {
         setError('Se enviaron demasiados correos en poco tiempo. Espera unos minutos e intenta de nuevo.')
+      } else if (err.code === 'unexpected_failure' || err.message?.includes('confirmation email')) {
+        setError('Hubo un problema al crear tu cuenta. Intenta más tarde o contáctanos por WhatsApp.')
       } else {
         setError('No pudimos crear tu cuenta. Intenta de nuevo.')
       }

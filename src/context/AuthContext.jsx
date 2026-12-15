@@ -36,12 +36,13 @@ export function AuthProvider({ children }) {
   }, [])
 
   const signUp = async ({ email, password, nombre }) => {
-    const { error } = await supabase.auth.signUp({
+    const { data, error } = await supabase.auth.signUp({
       email,
       password,
       options: { data: { nombre } },
     })
     if (error) throw error
+    return data
   }
 
   const signIn = async ({ email, password }) => {
