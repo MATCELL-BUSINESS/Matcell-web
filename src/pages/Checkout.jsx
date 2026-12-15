@@ -22,10 +22,8 @@ function getLogoTransportadora(nombre) {
   return LOGOS_TRANSPORTADORA[nombre?.toLowerCase()]
 }
 
-// ── Proveedor efectivo: URL param > env var > tienda_config ──────────────────
+// ── Proveedor efectivo: VITE_PROVEEDOR_ENVIO_OVERRIDE > tienda_config ────────
 function resolverProveedor(configProveedor) {
-  const urlParam = new URLSearchParams(window.location.search).get('proveedor')
-  if (urlParam === 'coordinadora' || urlParam === 'heka') return urlParam
   const envVar = import.meta.env.VITE_PROVEEDOR_ENVIO_OVERRIDE
   if (envVar === 'coordinadora' || envVar === 'heka') return envVar
   return configProveedor ?? 'heka'
