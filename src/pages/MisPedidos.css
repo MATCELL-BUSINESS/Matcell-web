@@ -147,7 +147,7 @@
 }
 
 .pedido-card.open .pedido-detalle {
-  max-height: 400px;
+  max-height: 600px;
   padding: 0 18px 16px;
   border-top: 1px solid #f0f0f0;
 }
@@ -166,8 +166,102 @@
   border-top: 1px solid #f0f0f0;
 }
 
+/* ── Banner de guías nuevas ───────────────────────────────────── */
+.mis-pedidos-banner-guia {
+  background: #fff8e1;
+  border: 1px solid #ffe082;
+  color: #7a5700;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+/* ── Bloque de guía dentro del detalle ────────────────────────── */
+.pedido-guia-bloque {
+  margin-top: 14px;
+  padding: 14px 16px;
+  background: #f0f7ff;
+  border: 1px solid #bcd4f5;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pedido-guia-titulo {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1565c0;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.pedido-guia-numero-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pedido-guia-numero {
+  font-size: 17px;
+  font-weight: 800;
+  color: #0d2240;
+  letter-spacing: 0.04em;
+}
+
+.pedido-guia-copiar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1565c0;
+  background: #fff;
+  border: 1px solid #bcd4f5;
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.pedido-guia-copiar:hover { background: #e3f0ff; }
+
+.pedido-guia-transportadora {
+  font-size: 12px;
+  color: #555;
+  margin: 0;
+}
+
+.pedido-guia-seguimiento {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--color-naranja, #ff6900);
+  border-radius: 8px;
+  padding: 8px 14px;
+  text-decoration: none;
+  align-self: flex-start;
+  transition: opacity 0.15s;
+}
+
+.pedido-guia-seguimiento:hover { opacity: 0.88; }
+
+.pedido-guia-nota {
+  font-size: 11px;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
 @media (max-width: 600px) {
   .pedido-card-header {
     flex-wrap: wrap;
   }
+  .pedido-guia-nota { display: none; }
 }

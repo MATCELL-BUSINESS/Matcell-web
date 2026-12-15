@@ -513,6 +513,7 @@ export async function getMisPedidos(usuarioId) {
     .select(
       `id, numero_pedido, total, subtotal, costo_envio, metodo_envio,
        estado_pedido, estado_pago, creado_en,
+       numero_guia, heka_guide_number, transportadora_elegida, proveedor_cotizacion,
        pedido_items ( id, nombre_producto, cantidad, precio_unitario )`
     )
     .eq('usuario_id', usuarioId)
