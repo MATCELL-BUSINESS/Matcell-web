@@ -22,8 +22,17 @@ function getLogoTransportadora(nombre) {
   return LOGOS_TRANSPORTADORA[nombre?.toLowerCase()]
 }
 
-// ── Buscador de ciudad en tiempo real (Heka) ─────────────────────────────────
-function CiudadBuscador({ value, onSelect }) {
+// ── Proveedor efectivo: URL param > env var > tienda_config ──────────────────
+function resolverProveedor(configProveedor) {
+  const urlParam = new URLSearchParams(window.location.search).get('proveedor')
+  if (urlParam === 'coordinadora' || urlParam === 'heka') return urlParam
+  const envVar = import.meta.env.VITE_PROVEEDOR_ENVIO_OVERRIDE
+  if (envVar === 'coordinadora' || envVar === 'heka') return envVar
+  return configProveedor ?? 'heka'
+}
+
+// ── Buscador de ciudad en tiempo real ────────────────────────────────────────
+function CiudadBuscador({ value, onSelect, proveedor = 'heka' }) {
   const [query, setQuery]           = useState(value ?? '')
   const [sugerencias, setSugerencias] = useState([])
   const [cargando, setCargando]     = useState(false)
@@ -45,7 +54,7 @@ function CiudadBuscador({ value, onSelect }) {
     setCargando(true)
     timerRef.current = setTimeout(async () => {
       try {
-        const { data } = await supabase.functions.invoke('heka-cotizar', {
+        const { data } = await supabase.functions.invoke(`${proveedor}-cotizar`, {
           body: { accion: 'buscar', query: q },
         })
         setSugerencias(data?.ciudades ?? [])
@@ -118,11 +127,12 @@ export default function Checkout() {
   const [ciudadValidada, setCiudadValidada] = useState(false)
   const [ciudadDane, setCiudadDane] = useState(null)
 
-  // ── Estado envío Heka ─────────────────────────────────────────────
+  // ── Estado envío ──────────────────────────────────────────────────
   const [cotizaciones, setCotizaciones] = useState([])
   const [cotizandoEnvio, setCotizandoEnvio] = useState(false)
   const [errorEnvio, setErrorEnvio] = useState(null)
   const [transportadoraElegida, setTransportadoraElegida] = useState(null)
+  const [proveedorUsado, setProveedorUsado] = useState('heka')
 
   // ── Contraentrega ─────────────────────────────────────────────────
   const [configContraentrega, setConfigContraentrega] = useState(null)
@@ -193,10 +203,12 @@ export default function Checkout() {
     datosCliente.direccion.trim() &&
     ciudadValidada
 
-  // ── Cotizar con Heka al avanzar al paso 2 ────────────────────────
+  // ── Cotizar al avanzar al paso 2 ─────────────────────────────────
   const handleSiguienteDatos = async (e) => {
     e.preventDefault()
     if (!datosValidos) return
+
+    const proveedorEfectivo = resolverProveedor(configContraentrega?.proveedor_envio)
 
     setPaso(2)
     setCotizandoEnvio(true)
@@ -204,16 +216,35 @@ export default function Checkout() {
     setCotizaciones([])
     setTransportadoraElegida(null)
 
-    try {
-      const { data, error: fnError } = await supabase.functions.invoke('heka-cotizar', {
+    const cotizarCon = async (proveedor) => {
+      const { data, error: fnError } = await supabase.functions.invoke(`${proveedor}-cotizar`, {
         body: { city_dane: ciudadDane, declared_value: subtotal },
       })
       if (fnError || !data) throw fnError ?? new Error('Sin respuesta')
       if (data.error) throw new Error(data.error)
-      if (!data.cotizaciones || data.cotizaciones.length === 0) throw new Error('Ciudad no encontrada en Heka')
-      setCotizaciones(data.cotizaciones)
+      if (!data.cotizaciones?.length) throw new Error('Sin cotizaciones')
+      return data.cotizaciones
+    }
+
+    try {
+      let lista
+      let proveedorFinal = proveedorEfectivo
+      try {
+        lista = await cotizarCon(proveedorEfectivo)
+      } catch (err) {
+        if (proveedorEfectivo !== 'heka') {
+          // fallback silencioso a Heka
+          lista = await cotizarCon('heka')
+          proveedorFinal = 'heka'
+        } else {
+          throw err
+        }
+      }
+      setCotizaciones(lista)
+      setProveedorUsado(proveedorFinal)
+      if (lista.length === 1) setTransportadoraElegida(lista[0])
     } catch (err) {
-      console.error('[Heka]', err)
+      console.error('[cotizar]', err)
       setErrorEnvio(err.message ?? 'Error desconocido')
     } finally {
       setCotizandoEnvio(false)
@@ -241,6 +272,7 @@ export default function Checkout() {
         metodoPago: 'contraentrega',
         recargoContraentrega: recargoContra,
         estadoPago: 'pendiente_contraentrega',
+        proveedorCotizacion: proveedorUsado,
       })
 
       const lineas = items
@@ -286,6 +318,7 @@ export default function Checkout() {
         transportadoraElegida: transportadoraElegida?.transportadora ?? null,
         ciudadDane: ciudadDane ?? null,
         usuarioId: user?.id ?? null,
+        proveedorCotizacion: proveedorUsado,
       })
     } catch (err) {
       console.error(err)
@@ -388,6 +421,7 @@ export default function Checkout() {
               <CiudadBuscador
                 value={datosCliente.ciudad}
                 onSelect={handleCiudadHeka}
+                proveedor={resolverProveedor(configContraentrega?.proveedor_envio)}
               />
             </label>
 

@@ -16,7 +16,7 @@ export async function getContraentregaConfig() {
   const { data, error } = await supabase
     .from('tienda_config')
     .select(
-      'contraentrega_activa, contraentrega_rango_1_hasta, contraentrega_rango_1_tarifa, contraentrega_rango_2_hasta, contraentrega_rango_2_tarifa, contraentrega_rango_3_hasta, contraentrega_rango_3_tarifa, contraentrega_rango_4_tarifa'
+      'contraentrega_activa, contraentrega_rango_1_hasta, contraentrega_rango_1_tarifa, contraentrega_rango_2_hasta, contraentrega_rango_2_tarifa, contraentrega_rango_3_hasta, contraentrega_rango_3_tarifa, contraentrega_rango_4_tarifa, proveedor_envio'
     )
     .maybeSingle()
 
@@ -430,6 +430,7 @@ export async function crearPedido({
   metodoPago = 'wompi',
   recargoContraentrega = 0,
   estadoPago = 'pendiente',
+  proveedorCotizacion = 'heka',
 }) {
   // Verificar stock de variantes antes de crear el pedido
   const varianteIds = [...new Set(items.map((i) => i.varianteId).filter(Boolean))]
@@ -478,6 +479,7 @@ export async function crearPedido({
     metodo_envio: envio.metodo,
     costo_envio: costoEnvio,
     transportadora_elegida: transportadoraElegida ?? null,
+    proveedor_cotizacion: proveedorCotizacion,
     subtotal,
     total,
     metodo_pago: metodoPago,
