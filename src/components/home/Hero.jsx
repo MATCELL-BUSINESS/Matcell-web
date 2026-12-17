@@ -77,6 +77,7 @@ function estiloPosicion(banner, esMobile) {
 }
 
 const INTERVALO = 5000
+const UMBRAL_SWIPE = 40
 
 export default function Hero() {
   const [banners, setBanners] = useState(BANNERS_FALLBACK)
@@ -84,6 +85,7 @@ export default function Hero() {
   const [esMobile, setEsMobile] = useState(() => window.matchMedia('(max-width: 767px)').matches)
   const timerRef = useRef(null)
   const touchStartX = useRef(null)
+  const trackRef = useRef(null)
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 767px)')
@@ -131,23 +133,40 @@ export default function Hero() {
     resetTimer()
   }
 
+  // Restablece el track al offset exacto del slide activo (evita deriva tras swipe)
+  const fijarOffset = useCallback((idx) => {
+    if (!trackRef.current) return
+    trackRef.current.style.transition = 'none'
+    trackRef.current.style.transform = `translate3d(-${idx * 100}%, 0, 0)`
+    // Fuerza reflow antes de re-activar la transición
+    // eslint-disable-next-line no-unused-expressions
+    trackRef.current.offsetWidth
+    trackRef.current.style.transition = ''
+  }, [])
+
   const handleTouchStart = (e) => {
     touchStartX.current = e.touches[0].clientX
   }
 
-  const handleTouchEnd = (e) => {
+  const handleTouchEnd = useCallback((e) => {
     if (touchStartX.current === null) return
     const diff = touchStartX.current - e.changedTouches[0].clientX
-    if (Math.abs(diff) > 40) {
-      setActivo((prev) =>
-        diff > 0
+    if (Math.abs(diff) > UMBRAL_SWIPE) {
+      setActivo((prev) => {
+        const next = diff > 0
           ? (prev + 1) % banners.length
           : (prev - 1 + banners.length) % banners.length
-      )
+        // Restablece inmediatamente al nuevo offset para evitar que quede a medio camino
+        setTimeout(() => fijarOffset(next), 510) // tras finalizar la transición CSS (500ms)
+        return next
+      })
       resetTimer()
+    } else {
+      // Swipe corto: vuelve al slide actual sin animación residual
+      fijarOffset(activo)
     }
     touchStartX.current = null
-  }
+  }, [banners.length, activo, resetTimer, fijarOffset])
 
   const soloUno = banners.length === 1
 
@@ -158,8 +177,9 @@ export default function Hero() {
       onTouchEnd={handleTouchEnd}
     >
       <div
+        ref={trackRef}
         className="hero-track"
-        style={{ transform: `translateX(-${activo * 100}%)` }}
+        style={{ transform: `translate3d(-${activo * 100}%, 0, 0)` }}
       >
         {banners.map((banner, i) => (
           <div key={i} className="hero-slide">
