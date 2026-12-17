@@ -20,6 +20,12 @@ const BANNERS_FALLBACK = [
   },
 ]
 
+const HEX_RE = /^#[0-9A-Fa-f]{6}$/
+
+function validarColor(valor, defecto) {
+  return HEX_RE.test(valor ?? '') ? valor : defecto
+}
+
 function normalizar(row) {
   return {
     desktop: row.imagen_desktop_url,
@@ -27,6 +33,44 @@ function normalizar(row) {
     alt: row.texto_alternativo ?? '',
     href: row.enlace ?? null,
     boton: row.texto_boton ?? null,
+    // posición desktop
+    xd: row.boton_x_desktop ?? 4,
+    yd: row.boton_y_desktop ?? 85,
+    // posición mobile
+    xm: row.boton_x_mobile ?? 50,
+    ym: row.boton_y_mobile ?? 90,
+    tamano: row.boton_tamano ?? 'mediano',
+    colorFondo: validarColor(row.boton_color_fondo, '#FF2D00'),
+    colorTexto: validarColor(row.boton_color_texto, '#FFFFFF'),
+    desdeBD: true,
+  }
+}
+
+const TAMANOS = {
+  pequeno:  { fs: 13, fsMobile: 11, py: 8,  px: 16 },
+  mediano:  { fs: 16, fsMobile: 14, py: 10, px: 22 },
+  grande:   { fs: 20, fsMobile: 18, py: 14, px: 30 },
+}
+
+function estiloBoton(banner, esMobile) {
+  const t = TAMANOS[banner.tamano] ?? TAMANOS.mediano
+  return {
+    fontSize:        esMobile ? t.fsMobile : t.fs,
+    padding:         `${t.py}px ${t.px}px`,
+    background:      banner.colorFondo,
+    color:           banner.colorTexto,
+  }
+}
+
+function estiloPosicion(banner, esMobile) {
+  const x = esMobile ? (banner.xm ?? 50) : (banner.xd ?? 4)
+  const y = esMobile ? (banner.ym ?? 90) : (banner.yd ?? 85)
+  return {
+    position: 'absolute',
+    left:      `${x}%`,
+    top:       `${y}%`,
+    transform: `translate(-${x}%, -${y}%)`,
+    zIndex:    20,
   }
 }
 
@@ -35,13 +79,23 @@ const INTERVALO = 5000
 export default function Hero() {
   const [banners, setBanners] = useState(BANNERS_FALLBACK)
   const [activo, setActivo] = useState(0)
+  const [esMobile, setEsMobile] = useState(() => window.matchMedia('(max-width: 767px)').matches)
   const timerRef = useRef(null)
   const touchStartX = useRef(null)
 
   useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)')
+    const handler = (e) => setEsMobile(e.matches)
+    mq.addEventListener('change', handler)
+    return () => mq.removeEventListener('change', handler)
+  }, [])
+
+  useEffect(() => {
     supabase
       .from('banners')
-      .select('imagen_desktop_url, imagen_mobile_url, texto_alternativo, enlace, texto_boton, orden')
+      .select(`imagen_desktop_url, imagen_mobile_url, texto_alternativo, enlace, texto_boton, orden,
+               boton_x_desktop, boton_y_desktop, boton_x_mobile, boton_y_mobile,
+               boton_tamano, boton_color_fondo, boton_color_texto`)
       .eq('activo', true)
       .order('orden', { ascending: true })
       .then(({ data, error }) => {
@@ -112,11 +166,21 @@ export default function Hero() {
               <img src={banner.desktop} alt={banner.alt} className="hero-img" />
             </picture>
             {banner.href && banner.boton && (
-              <div className="hero-overlay">
-                <Link to={banner.href} className="hero-cta-btn">
+              banner.desdeBD ? (
+                <Link
+                  to={banner.href}
+                  className="hero-cta-btn hero-cta-btn--posicionado"
+                  style={{ ...estiloPosicion(banner, esMobile), ...estiloBoton(banner, esMobile) }}
+                >
                   {banner.boton}
                 </Link>
-              </div>
+              ) : (
+                <div className="hero-overlay">
+                  <Link to={banner.href} className="hero-cta-btn">
+                    {banner.boton}
+                  </Link>
+                </div>
+              )
             )}
           </div>
         ))}

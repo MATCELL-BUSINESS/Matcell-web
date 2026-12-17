@@ -53,6 +53,21 @@
   background: #cc2400;
 }
 
+/* Botón con posición controlada desde la BD */
+.hero-cta-btn--posicionado {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  border-radius: 8px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+  /* position, left, top, transform, z-index y colores vienen del style inline */
+}
+
+.hero-cta-btn--posicionado:hover { opacity: 0.88; }
+
 /* ── Dots ──────────────────────────────────────── */
 .hero-dots {
   position: absolute;
