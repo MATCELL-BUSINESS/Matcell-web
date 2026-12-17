@@ -47,18 +47,20 @@ function normalizar(row) {
 }
 
 const TAMANOS = {
-  pequeno:  { fs: 13, fsMobile: 11, py: 8,  px: 16 },
-  mediano:  { fs: 16, fsMobile: 14, py: 10, px: 22 },
-  grande:   { fs: 20, fsMobile: 18, py: 14, px: 30 },
+  pequeno:  { fs: 13, fsMobile: 11, py: 8,  px: 16, pyM: 7,  pxM: 14 },
+  mediano:  { fs: 16, fsMobile: 14, py: 14, px: 32, pyM: 12, pxM: 24 },
+  grande:   { fs: 20, fsMobile: 18, py: 14, px: 30, pyM: 12, pxM: 22 },
 }
 
 function estiloBoton(banner, esMobile) {
   const t = TAMANOS[banner.tamano] ?? TAMANOS.mediano
+  const py = esMobile ? t.pyM : t.py
+  const px = esMobile ? t.pxM : t.px
   return {
-    fontSize:        esMobile ? t.fsMobile : t.fs,
-    padding:         `${t.py}px ${t.px}px`,
-    background:      banner.colorFondo,
-    color:           banner.colorTexto,
+    fontSize:  esMobile ? t.fsMobile : t.fs,
+    padding:   `${py}px ${px}px`,
+    background: banner.colorFondo,
+    color:      banner.colorTexto,
   }
 }
 
