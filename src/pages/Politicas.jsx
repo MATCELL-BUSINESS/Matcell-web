@@ -131,7 +131,7 @@ export default function Politicas() {
             </ol>
 
             <div className="pol-card-nota">
-              MatCell se reserva el derecho de verificar las condiciones del equipo antes de hacer válida cualquier garantía. Equipos con evidencia de manipulación externa no serán admitidos bajo garantía. El tiempo de respuesta y resolución será de mínimo <strong>5 días hábiles</strong>, contados desde la recepción del equipo.
+              MatCell se reserva el derecho de verificar las condiciones del equipo antes de hacer válida cualquier garantía. Equipos con evidencia de manipulación externa no serán admitidos bajo garantía. Responderemos tu reclamación en máximo <strong>15 días hábiles</strong>. Si procede la reparación, se hará en máximo <strong>30 días hábiles</strong> desde que recibamos el equipo. Si la falla se repite, puedes elegir entre una nueva reparación, el cambio o la devolución del dinero. Al presentar tu reclamo te indicaremos cómo se gestiona el envío del producto a revisión o reparación y quién asume el costo de transporte, según el caso.
             </div>
           </section>
 
@@ -188,6 +188,11 @@ export default function Politicas() {
               <strong>⚠️ Retrasos en el envío:</strong> MatCell no se hace responsable por retrasos ocasionados por la transportadora, condiciones climáticas adversas, cierres viales u otros factores fuera de nuestro control. Haremos todo lo posible por gestionar cualquier inconveniente.
             </div>
 
+            <div className="pol-bloque">
+              <h3>💵 Pago contra entrega</h3>
+              <p>Disponible según el destino y la transportadora. Pagas al recibir el valor que te mostramos al confirmar, que incluye el envío; el recargo, si aplica, se muestra antes de confirmar el pedido. Si no recibes o rechazas el pedido sin una causa válida, podremos pedir pago anticipado en tus próximas compras. Esto no limita tu garantía ni tu derecho de retracto.</p>
+            </div>
+
             <h3 className="pol-subtitle">¿Paquete dañado o incorrecto?</h3>
             <p style={{ color: '#555', marginBottom: '16px', fontSize: '0.95rem' }}>Si recibes un paquete visiblemente dañado:</p>
             <ol className="pol-steps">
@@ -227,7 +232,7 @@ export default function Politicas() {
                 <li>Los precios están en pesos colombianos (COP) e incluyen los impuestos aplicables salvo que se indique lo contrario.</li>
                 <li>MatCell se reserva el derecho de modificar precios sin previo aviso. El precio válido es el del momento de confirmar el pedido — los precios no se modifican en pedidos ya confirmados.</li>
                 <li>Los pagos se procesan a través de <strong>Wompi</strong>, pasarela de pago segura y certificada en Colombia. MatCell no almacena datos de tarjetas ni información financiera.</li>
-                <li>El pedido se confirma solo cuando el pago es aprobado. Pagos pendientes o fallidos no generan reserva de inventario.</li>
+                <li>Los pedidos en línea se confirman cuando el pago es aprobado. Los pedidos contra entrega se confirman al registrarlos, y podremos verificarlos por WhatsApp antes del despacho.</li>
               </ul>
             </div>
 
@@ -290,69 +295,59 @@ export default function Politicas() {
             <h2>🔒 Privacidad</h2>
 
             <div className="pol-bloque">
-              <h3>1. Introducción</h3>
-              <p>En MatCell valoramos y respetamos tu privacidad. Esta política detalla cómo recopilamos, usamos, almacenamos y protegemos tu información personal, en cumplimiento de la <strong>Ley 1581 de 2012</strong> y el <strong>Decreto 1377 de 2013</strong> sobre protección de datos personales en Colombia.</p>
+              <h3>1. Responsable del tratamiento</h3>
+              <p>El responsable del tratamiento de tus datos es <strong>Cesar David Mateus Henríquez</strong>, persona natural, propietario de MatCell, con domicilio en Ciénaga, Magdalena, Colombia. Correo: <strong>matcellhq29@gmail.com</strong>. WhatsApp: <a href={waHref} target="_blank" rel="noopener noreferrer">+{whatsapp}</a>. Esta política cumple la <strong>Ley 1581 de 2012</strong> y el <strong>Decreto 1377 de 2013</strong>, compilado en el Decreto 1074 de 2015.</p>
             </div>
 
             <div className="pol-bloque">
-              <h3>2. Información que recopilamos</h3>
+              <h3>2. Datos que recogemos</h3>
               <ul className="pol-list">
-                <li>👤 Nombre completo</li>
-                <li>📱 Número de teléfono</li>
-                <li>📧 Correo electrónico</li>
-                <li>📍 Dirección de entrega</li>
-                <li>💳 Información de compra (historial de pedidos — nunca datos de tarjeta)</li>
-                <li>🌐 Datos de navegación (IP, tipo de navegador, páginas visitadas, cookies)</li>
+                <li>• <strong>Al comprar:</strong> nombre, teléfono, correo (opcional), dirección, departamento, ciudad, productos y estado del pedido.</li>
+                <li>• <strong>Al crear una cuenta:</strong> nombre, correo, contraseña protegida y los datos que guardes en “Mi cuenta”, además de tu lista de deseos.</li>
+                <li>• <strong>Al dejar una reseña:</strong> nombre, ciudad, calificación, comentario y foto. Si se aprueba, se publica en el sitio.</li>
+                <li>• <strong>Al pedir un asesor:</strong> nombre, departamento, ciudad y correo, que se envían por WhatsApp.</li>
               </ul>
+              <p>No recibimos ni guardamos los datos de tu tarjeta.</p>
             </div>
 
             <div className="pol-bloque">
-              <h3>3. Uso de la información</h3>
+              <h3>3. Para qué los usamos</h3>
+              <p>Para procesar, cobrar y entregar tus pedidos; informarte sobre ellos; administrar tu cuenta; atender garantías, cambios y reclamos; publicar reseñas aprobadas, y cumplir obligaciones legales. Solo te enviaremos promociones si lo autorizas, y puedes retirar esa autorización cuando quieras.</p>
+            </div>
+
+            <div className="pol-bloque">
+              <h3>4. Con quién los compartimos</h3>
+              <p>No vendemos tus datos. Compartimos solo lo necesario con:</p>
               <ul className="pol-list">
-                <li>✅ Procesar y gestionar tus pedidos.</li>
-                <li>✅ Enviarte confirmaciones y actualizaciones sobre tu compra.</li>
-                <li>✅ Contactarte en caso de novedades con tu pedido.</li>
-                <li>✅ Mejorar la experiencia de navegación y nuestros servicios.</li>
-                <li>✅ Realizar estudios de mercado internos.</li>
-                <li>✅ Enviarte información sobre promociones y novedades (solo si lo autorizas).</li>
+                <li>• <strong>Wompi:</strong> pagos.</li>
+                <li>• <strong>Coordinadora:</strong> envíos.</li>
+                <li>• <strong>Supabase:</strong> base de datos y cuentas.</li>
+                <li>• <strong>Vercel:</strong> alojamiento del sitio.</li>
+                <li>• <strong>Resend:</strong> correos de la cuenta (por ejemplo, recuperar la contraseña).</li>
+                <li>• <strong>WhatsApp y CallMeBot:</strong> avisos de pedidos a nuestro equipo, con nombre, teléfono, dirección y productos.</li>
+                <li>• <strong>Autoridades,</strong> cuando la ley lo exija.</li>
               </ul>
-            </div>
-
-            <div className="pol-card-green">
-              <strong>🔒 Compartición de datos</strong><br /><br />
-              MatCell <strong>no vende ni comparte</strong> tu información personal con terceros, salvo cuando es estrictamente necesario para:
-              <ul className="pol-list" style={{ marginTop: '10px' }}>
-                <li>• Procesar tu pedido (transportadoras, pasarela de pagos Wompi).</li>
-                <li>• Cumplir requerimientos legales exigidos por autoridades competentes.</li>
-              </ul>
+              <p>Algunos de estos proveedores pueden tratar datos fuera de Colombia. Al autorizar esta política aceptas esa transferencia o transmisión.</p>
             </div>
 
             <div className="pol-bloque">
-              <h3>5. Seguridad de la información</h3>
-              <p>Utilizamos servicios con altos estándares de seguridad (Supabase, Vercel, Wompi) con cifrado de datos en tránsito y en reposo. Sin embargo, ningún método de transmisión por internet es completamente seguro — tomamos todas las medidas razonables para proteger tu información.</p>
+              <h3>5. Tus derechos</h3>
+              <p>Puedes conocer, actualizar y rectificar tus datos; pedir prueba de tu autorización; saber cómo los usamos; revocar la autorización o pedir que se supriman, cuando no exista un deber legal o contractual de conservarlos; acceder a ellos gratis, y presentar quejas ante la Superintendencia de Industria y Comercio (SIC).</p>
             </div>
 
             <div className="pol-bloque">
-              <h3>6. Tus derechos</h3>
-              <p style={{ marginBottom: '12px', color: '#555' }}>Como titular de tus datos personales tienes derecho a:</p>
-              <ul className="pol-list">
-                <li>📋 <strong>Conocer</strong> qué información tenemos sobre ti.</li>
-                <li>✏️ <strong>Rectificar</strong> datos incorrectos o incompletos.</li>
-                <li>🗑️ <strong>Solicitar la eliminación</strong> de tus datos, sujeto a excepciones legales.</li>
-                <li>❌ <strong>Oponerte</strong> al tratamiento de tus datos para determinados fines.</li>
-                <li>🔒 <strong>Revocar</strong> la autorización para el uso de tus datos.</li>
-              </ul>
-              <p style={{ marginTop: '12px', color: '#555' }}>Para ejercer estos derechos: <strong>matcellhq29@gmail.com</strong> o por WhatsApp.</p>
+              <h3>6. Cómo ejercerlos</h3>
+              <p>Escribe a <strong>matcellhq29@gmail.com</strong> con tu nombre, documento, medio de respuesta, la solicitud y los soportes. Las consultas se responden en máximo <strong>10 días hábiles</strong>, prorrogables hasta 5 más. Los reclamos se responden en máximo <strong>15 días hábiles</strong>, prorrogables hasta 8 más. Si necesitamos prórroga, te explicaremos el motivo. Antes de acudir a la SIC debes haber hecho la consulta o el reclamo ante nosotros.</p>
             </div>
 
             <div className="pol-bloque">
-              <h3>7. Cookies</h3>
-              <p>Nuestro sitio usa cookies para mejorar la experiencia de navegación. Puedes configurar tu navegador para rechazarlas, aunque esto puede afectar algunas funcionalidades.</p>
+              <h3>7. Cookies y almacenamiento local</h3>
+              <p>Tu navegador guarda el carrito, la sesión iniciada y las guías de envío que ya viste. Servicios como Wompi, Vimeo y Google Fonts se cargan desde sus propios servidores, pueden recibir datos técnicos como tu dirección IP y algunos pueden usar cookies. Puedes borrarlos desde el navegador, pero perderás el carrito y la sesión.</p>
             </div>
 
             <div className="pol-bloque">
-              <h3>8. Cambios en la política</h3>
-              <p>Podemos actualizar esta política en cualquier momento para reflejar cambios en nuestras prácticas o requisitos legales. Las modificaciones entrarán en vigor inmediatamente después de su publicación.</p>
+              <h3>8. Seguridad, conservación y vigencia</h3>
+              <p>Aplicamos medidas razonables para proteger tus datos, aunque ningún sistema es infalible. Los conservamos mientras exista una relación comercial con nosotros y durante el tiempo que exija la ley, por ejemplo por obligaciones contables y tributarias. Esta política rige desde el <strong>18 de diciembre de 2026</strong> y avisaremos en el sitio los cambios importantes.</p>
             </div>
           </section>
 
@@ -388,19 +383,28 @@ export default function Politicas() {
                 <li>❌ Garantía vencida (fuera de los 3 meses).</li>
                 <li>❌ Equipos con evidencia de apertura o reparación no autorizada.</li>
                 <li>❌ Inconformidad estética (rayones, marcas de uso visibles).</li>
-                <li>❌ Cambio de opinión o arrepentimiento de compra.</li>
               </ul>
             </div>
 
             <div className="pol-card-blue">
               <strong>💙 Devoluciones en dinero</strong><br /><br />
-              MatCell realiza reembolsos en dinero <strong>únicamente</strong> en estos casos excepcionales:
+              Además del retracto, la reversión del pago y la garantía legal, reembolsamos en estos casos:
               <ul className="pol-list" style={{ marginTop: '10px' }}>
                 <li>• El producto enviado no corresponde al pedido realizado.</li>
                 <li>• El producto llegó con daño atribuible al transporte y no hay stock disponible para reposición.</li>
                 <li>• El producto comprado no está disponible en inventario después de confirmado el pago.</li>
               </ul>
               <p style={{ marginTop: '12px' }}>El reembolso se realizará por el mismo medio de pago utilizado, en un plazo máximo de <strong>5 días hábiles</strong> tras verificar la situación.</p>
+            </div>
+
+            <div className="pol-bloque">
+              <h3>3. Derecho de retracto</h3>
+              <p>En compras a distancia puedes retractarte dentro de los <strong>5 días hábiles</strong> siguientes a la entrega (artículo 47 de la Ley 1480 de 2011). Escríbenos por WhatsApp (<a href={waHref} target="_blank" rel="noopener noreferrer">+{whatsapp}</a>) o al correo <strong>matcellhq29@gmail.com</strong> y devuelve el producto en las mismas condiciones en que lo recibiste. Los costos de la devolución son tuyos. Te devolveremos todo el dinero pagado, sin descuentos, en máximo <strong>15 días calendario</strong> desde que ejerzas el derecho, si cumpliste estas condiciones. No aplica en las excepciones que señala la ley.</p>
+            </div>
+
+            <div className="pol-bloque">
+              <h3>4. Reversión del pago</h3>
+              <p>Si pagaste por medios electrónicos y hubo fraude, una operación no solicitada, el producto no llegó, no corresponde o es defectuoso, puedes pedir la reversión dentro de los <strong>5 días hábiles</strong> siguientes a conocer el hecho, avisando a MatCell y a la entidad que emitió tu medio de pago.</p>
             </div>
 
             <div className="pol-bloque" style={{ borderBottom: 'none', paddingBottom: 0, marginBottom: 0 }}>
@@ -421,7 +425,7 @@ export default function Politicas() {
           Escríbenos por WhatsApp
         </a>
         <p className="pol-contacto-sub">matcellhq29@gmail.com · Ciénaga, Magdalena, Colombia</p>
-        <p className="pol-contacto-fecha">Última actualización: julio 2026</p>
+        <p className="pol-contacto-fecha">Última actualización: diciembre 2026</p>
       </section>
 
     </div>
