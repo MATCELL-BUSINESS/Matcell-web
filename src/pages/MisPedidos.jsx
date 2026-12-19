@@ -28,12 +28,16 @@ const ESTADO_LABELS = {
   en_camino: 'En camino',
   entregado: 'Entregado',
   cancelado: 'Cancelado',
+  devuelto: 'Devuelto',
 }
 
 const PAGO_LABELS = {
   pendiente: 'Pago pendiente',
   aprobado: 'Pago aprobado',
   rechazado: 'Pago rechazado',
+  pagado: 'Pago aprobado',
+  fallido: 'Pago fallido',
+  pendiente_contraentrega: 'Pago contra entrega',
 }
 
 function BloqueGuia({ pedido }) {

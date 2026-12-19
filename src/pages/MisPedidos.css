@@ -101,22 +101,26 @@
   color: #1c7a3e;
 }
 
-.pedido-badge.estado-cancelado {
+.pedido-badge.estado-cancelado,
+.pedido-badge.estado-devuelto {
   background: #ffebee;
   color: #c62828;
 }
 
-.pedido-badge.pago-aprobado {
+.pedido-badge.pago-aprobado,
+.pedido-badge.pago-pagado {
   background: #e8f5e9;
   color: #1c7a3e;
 }
 
-.pedido-badge.pago-pendiente {
+.pedido-badge.pago-pendiente,
+.pedido-badge.pago-pendiente_contraentrega {
   background: #fff8e1;
   color: #a36b00;
 }
 
-.pedido-badge.pago-rechazado {
+.pedido-badge.pago-rechazado,
+.pedido-badge.pago-fallido {
   background: #ffebee;
   color: #c62828;
 }
