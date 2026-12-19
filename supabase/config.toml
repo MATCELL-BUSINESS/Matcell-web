@@ -2,3 +2,6 @@ project_id = "matcell-web"
 
 [functions.instagram-sync]
 verify_jwt = false
+
+[functions.confirmar-contraentrega]
+verify_jwt = false

@@ -278,21 +278,12 @@ export default function Checkout() {
         autorizacionDatosEn: new Date().toISOString(),
       })
 
-      const lineas = items
-        .map((i) => `  • ${i.nombre}${i.color ? ` (${i.color})` : ''} x${i.cantidad}`)
-        .join('\n')
-      const mensaje =
-        `🛍️ Nuevo pedido MatCell — CONTRAENTREGA\n\n` +
-        `📦 Pedido: ${pedido.numero_pedido}\n` +
-        `👤 Cliente: ${datosCliente.nombre}\n` +
-        `📱 Teléfono: ${datosCliente.telefono}\n` +
-        `📍 Dirección: ${datosCliente.direccion}, ${datosCliente.ciudad}\n` +
-        `🛒 Productos:\n${lineas}\n` +
-        `💰 Total a recaudar: ${formatCOP(pedido.total)}\n` +
-        `🚚 Transportadora: ${transportadoraElegida?.transportadora ?? 'Por definir'}\n\n` +
-        `⚠️ Este pedido es CONTRAENTREGA — el cliente paga al recibir.`
-
-      await supabase.functions.invoke('notificar-whatsapp', { body: { mensaje } })
+      // Aquí el pedido y sus productos ya están guardados. El servidor descuenta el
+      // stock y avisa; si falla, el pedido queda con aviso_pendiente y el cliente no ve error
+      const { error: errorAviso } = await supabase.functions.invoke('confirmar-contraentrega', {
+        body: { pedidoId: pedido.id, numeroPedido: pedido.numero_pedido },
+      })
+      if (errorAviso) console.error('No se pudo confirmar en el servidor:', errorAviso)
 
       clearCart()
       navigate(`/pedido-confirmado?pedido=${pedido.numero_pedido}`, {
