@@ -4,6 +4,7 @@ import { CartProvider } from './context/CartContext'
 import { WishlistProvider } from './context/WishlistContext'
 import { TiendaConfigProvider } from './context/TiendaConfigContext'
 import Layout from './components/layout/Layout'
+import PuertaAutorizacion from './components/legal/PuertaAutorizacion'
 import Home from './pages/Home'
 import Catalogo from './pages/Catalogo'
 import ProductoDetalle from './pages/ProductoDetalle'
@@ -22,27 +23,29 @@ function App() {
   return (
     <TiendaConfigProvider>
       <AuthProvider>
-        <WishlistProvider>
-          <CartProvider>
-            <Routes>
-              <Route element={<Layout />}>
-                <Route path="/" element={<Home />} />
-                <Route path="/catalogo/:slug" element={<Catalogo />} />
-                <Route path="/producto/:id" element={<ProductoDetalle />} />
-                <Route path="/checkout" element={<Checkout />} />
-                <Route path="/pedido-confirmado" element={<PedidoConfirmado />} />
-                <Route path="/login" element={<Login />} />
-                <Route path="/registro" element={<Registro />} />
-                <Route path="/cuenta" element={<Cuenta />} />
-                <Route path="/mis-pedidos" element={<MisPedidos />} />
-                <Route path="/mi-lista-deseos" element={<MiListaDeseos />} />
-                <Route path="/politicas" element={<Politicas />} />
-                <Route path="/mayoristas" element={<Mayoristas />} />
-                <Route path="/buscar" element={<Buscar />} />
-              </Route>
-            </Routes>
-          </CartProvider>
-        </WishlistProvider>
+        <PuertaAutorizacion>
+          <WishlistProvider>
+            <CartProvider>
+              <Routes>
+                <Route element={<Layout />}>
+                  <Route path="/" element={<Home />} />
+                  <Route path="/catalogo/:slug" element={<Catalogo />} />
+                  <Route path="/producto/:id" element={<ProductoDetalle />} />
+                  <Route path="/checkout" element={<Checkout />} />
+                  <Route path="/pedido-confirmado" element={<PedidoConfirmado />} />
+                  <Route path="/login" element={<Login />} />
+                  <Route path="/registro" element={<Registro />} />
+                  <Route path="/cuenta" element={<Cuenta />} />
+                  <Route path="/mis-pedidos" element={<MisPedidos />} />
+                  <Route path="/mi-lista-deseos" element={<MiListaDeseos />} />
+                  <Route path="/politicas" element={<Politicas />} />
+                  <Route path="/mayoristas" element={<Mayoristas />} />
+                  <Route path="/buscar" element={<Buscar />} />
+                </Route>
+              </Routes>
+            </CartProvider>
+          </WishlistProvider>
+        </PuertaAutorizacion>
       </AuthProvider>
     </TiendaConfigProvider>
   )

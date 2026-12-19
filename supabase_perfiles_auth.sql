@@ -5,6 +5,7 @@
 create table perfiles (
   id uuid primary key references auth.users(id) on delete cascade,
   nombre text,
+  email text,
   telefono text,
   direccion text,
   departamento text,
@@ -30,8 +31,11 @@ with check (auth.uid() = id);
 create or replace function crear_perfil_nuevo_usuario()
 returns trigger as $$
 begin
-  insert into public.perfiles (id, nombre)
-  values (new.id, new.raw_user_meta_data ->> 'nombre');
+  insert into public.perfiles (id, nombre, email)
+  values (new.id, coalesce(
+    new.raw_user_meta_data ->> 'nombre',
+    new.raw_user_meta_data ->> 'full_name',
+    new.raw_user_meta_data ->> 'name'), new.email);
   return new;
 end;
 $$ language plpgsql security definer set search_path = public;

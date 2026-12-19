@@ -4,6 +4,11 @@ import { GOOGLE_LOGIN_ENABLED, POLITICA_VERSION } from '../lib/config'
 
 const AuthContext = createContext(null)
 
+const datosAutorizacion = () => ({
+  autorizacion_datos_en: new Date().toISOString(),
+  politica_version: POLITICA_VERSION,
+})
+
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(null)
   const [profile, setProfile] = useState(null)
@@ -31,12 +36,18 @@ export function AuthProvider({ children }) {
     const { data: listener } = supabase.auth.onAuthStateChange((event, nuevaSesion) => {
       setSession(nuevaSesion)
       cargarPerfil(nuevaSesion?.user?.id)
-      // Si el usuario acaba de entrar con Google, upsert del nombre en perfiles
+      // Si el usuario entra con Google, completa el nombre del perfil solo si está vacío
       if (GOOGLE_LOGIN_ENABLED && event === 'SIGNED_IN' && nuevaSesion?.user?.app_metadata?.provider === 'google') {
         const u = nuevaSesion.user
         const nombre = u.user_metadata?.full_name ?? u.user_metadata?.name ?? ''
         if (nombre) {
-          supabase.from('perfiles').upsert({ id: u.id, nombre }, { onConflict: 'id', ignoreDuplicates: true })
+          // El .then() es necesario: sin él supabase-js no envía la petición
+          supabase
+            .from('perfiles')
+            .update({ nombre })
+            .eq('id', u.id)
+            .or('nombre.is.null,nombre.eq.')
+            .then(() => cargarPerfil(u.id))
         }
       }
     })
@@ -49,13 +60,7 @@ export function AuthProvider({ children }) {
       email,
       password,
       // Solo se llega aquí con la casilla de autorización marcada
-      options: {
-        data: {
-          nombre,
-          autorizacion_datos_en: new Date().toISOString(),
-          politica_version: POLITICA_VERSION,
-        },
-      },
+      options: { data: { nombre, ...datosAutorizacion() } },
     })
     if (error) throw error
     return data
@@ -90,6 +95,11 @@ export function AuthProvider({ children }) {
     if (error) throw error
   }
 
+  const aceptarPolitica = async () => {
+    const { error } = await supabase.auth.updateUser({ data: datosAutorizacion() })
+    if (error) throw error
+  }
+
   const signOut = async () => {
     await supabase.auth.signOut()
   }
@@ -104,6 +114,7 @@ export function AuthProvider({ children }) {
     signUp,
     signIn,
     signInWithGoogle,
+    aceptarPolitica,
     signOut,
     refreshProfile,
   }

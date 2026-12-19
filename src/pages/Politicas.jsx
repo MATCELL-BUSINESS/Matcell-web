@@ -303,7 +303,7 @@ export default function Politicas() {
               <h3>2. Datos que recogemos</h3>
               <ul className="pol-list">
                 <li>• <strong>Al comprar:</strong> nombre, teléfono, correo (opcional), dirección, departamento, ciudad, productos y estado del pedido.</li>
-                <li>• <strong>Al crear una cuenta:</strong> nombre, correo, contraseña protegida y los datos que guardes en “Mi cuenta”, además de tu lista de deseos.</li>
+                <li>• <strong>Al crear una cuenta:</strong> nombre, correo, contraseña protegida y los datos que guardes en “Mi cuenta”, además de tu lista de deseos. Si entras con Google, recibimos tu nombre y tu correo.</li>
                 <li>• <strong>Al dejar una reseña:</strong> nombre, ciudad, calificación, comentario y foto. Si se aprueba, se publica en el sitio.</li>
                 <li>• <strong>Al pedir un asesor:</strong> nombre, departamento, ciudad y correo, que se envían por WhatsApp.</li>
               </ul>
@@ -311,15 +311,21 @@ export default function Politicas() {
             </div>
 
             <div className="pol-bloque">
-              <h3>3. Para qué los usamos</h3>
+              <h3>3. Inicio de sesión con Google</h3>
+              <p>Si entras con Google, usamos tu nombre y tu correo para crear e identificar tu cuenta. Google puede entregar además tu foto de perfil, que no usamos en la tienda. No recibimos tu contraseña, no vendemos estos datos ni los usamos para publicidad.</p>
+            </div>
+
+            <div className="pol-bloque">
+              <h3>4. Para qué los usamos</h3>
               <p>Para procesar, cobrar y entregar tus pedidos; informarte sobre ellos; administrar tu cuenta; atender garantías, cambios y reclamos; publicar reseñas aprobadas, y cumplir obligaciones legales. Solo te enviaremos promociones si lo autorizas, y puedes retirar esa autorización cuando quieras.</p>
             </div>
 
             <div className="pol-bloque">
-              <h3>4. Con quién los compartimos</h3>
+              <h3>5. Con quién los compartimos</h3>
               <p>No vendemos tus datos. Compartimos solo lo necesario con:</p>
               <ul className="pol-list">
                 <li>• <strong>Wompi:</strong> pagos.</li>
+                <li>• <strong>Google:</strong> inicio de sesión, si eliges entrar con Google.</li>
                 <li>• <strong>Coordinadora:</strong> envíos.</li>
                 <li>• <strong>Supabase:</strong> base de datos y cuentas.</li>
                 <li>• <strong>Vercel:</strong> alojamiento del sitio.</li>
@@ -331,23 +337,23 @@ export default function Politicas() {
             </div>
 
             <div className="pol-bloque">
-              <h3>5. Tus derechos</h3>
+              <h3>6. Tus derechos</h3>
               <p>Puedes conocer, actualizar y rectificar tus datos; pedir prueba de tu autorización; saber cómo los usamos; revocar la autorización o pedir que se supriman, cuando no exista un deber legal o contractual de conservarlos; acceder a ellos gratis, y presentar quejas ante la Superintendencia de Industria y Comercio (SIC).</p>
             </div>
 
             <div className="pol-bloque">
-              <h3>6. Cómo ejercerlos</h3>
+              <h3>7. Cómo ejercerlos</h3>
               <p>Escribe a <strong>matcellhq29@gmail.com</strong> con tu nombre, documento, medio de respuesta, la solicitud y los soportes. Las consultas se responden en máximo <strong>10 días hábiles</strong>, prorrogables hasta 5 más. Los reclamos se responden en máximo <strong>15 días hábiles</strong>, prorrogables hasta 8 más. Si necesitamos prórroga, te explicaremos el motivo. Antes de acudir a la SIC debes haber hecho la consulta o el reclamo ante nosotros.</p>
             </div>
 
             <div className="pol-bloque">
-              <h3>7. Cookies y almacenamiento local</h3>
+              <h3>8. Cookies y almacenamiento local</h3>
               <p>Tu navegador guarda el carrito, la sesión iniciada y las guías de envío que ya viste. Servicios como Wompi, Vimeo y Google Fonts se cargan desde sus propios servidores, pueden recibir datos técnicos como tu dirección IP y algunos pueden usar cookies. Puedes borrarlos desde el navegador, pero perderás el carrito y la sesión.</p>
             </div>
 
             <div className="pol-bloque">
-              <h3>8. Seguridad, conservación y vigencia</h3>
-              <p>Aplicamos medidas razonables para proteger tus datos, aunque ningún sistema es infalible. Los conservamos mientras exista una relación comercial con nosotros y durante el tiempo que exija la ley, por ejemplo por obligaciones contables y tributarias. Esta política rige desde el <strong>18 de diciembre de 2026</strong> y avisaremos en el sitio los cambios importantes.</p>
+              <h3>9. Seguridad, conservación y vigencia</h3>
+              <p>Aplicamos medidas razonables para proteger tus datos, aunque ningún sistema es infalible. Los conservamos mientras exista una relación comercial con nosotros y durante el tiempo que exija la ley, por ejemplo por obligaciones contables y tributarias. Esta política rige desde el <strong>19 de diciembre de 2026</strong> y avisaremos en el sitio los cambios importantes.</p>
             </div>
           </section>
 
@@ -425,7 +431,7 @@ export default function Politicas() {
           Escríbenos por WhatsApp
         </a>
         <p className="pol-contacto-sub">matcellhq29@gmail.com · Ciénaga, Magdalena, Colombia</p>
-        <p className="pol-contacto-fecha">Última actualización: diciembre 2026</p>
+        <p className="pol-contacto-fecha">Última actualización: 19 de diciembre de 2026</p>
       </section>
 
     </div>

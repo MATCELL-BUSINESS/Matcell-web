@@ -16,18 +16,19 @@ export default function Cuenta() {
   })
   const [guardando, setGuardando] = useState(false)
   const [guardado, setGuardado] = useState(false)
+  const [errorGuardado, setErrorGuardado] = useState(null)
 
   useEffect(() => {
-    if (profile) {
-      setForm({
-        nombre: profile.nombre ?? '',
-        telefono: profile.telefono ?? '',
-        direccion: profile.direccion ?? '',
-        departamento: profile.departamento ?? '',
-        ciudad: profile.ciudad ?? '',
-      })
-    }
-  }, [profile])
+    if (!user) return
+    const meta = user.user_metadata ?? {}
+    setForm({
+      nombre: profile?.nombre || meta.nombre || meta.full_name || meta.name || '',
+      telefono: profile?.telefono ?? '',
+      direccion: profile?.direccion ?? '',
+      departamento: profile?.departamento ?? '',
+      ciudad: profile?.ciudad ?? '',
+    })
+  }, [profile, user])
 
   if (loading) return null
   if (!user) return <Navigate to="/login" replace />
@@ -38,18 +39,30 @@ export default function Cuenta() {
     e.preventDefault()
     setGuardando(true)
     setGuardado(false)
-    await supabase.from('perfiles').update(form).eq('id', user.id)
+    setErrorGuardado(null)
+    let { data, error } = await supabase.from('perfiles').update(form).eq('id', user.id).select('id')
+    // Si el usuario todavía no tiene perfil, se crea
+    if (!error && data.length === 0) {
+      ;({ error } = await supabase.from('perfiles').insert({ id: user.id, email: user.email, ...form }))
+    }
     await refreshProfile()
     setGuardando(false)
-    setGuardado(true)
+    if (error) {
+      setErrorGuardado('No se pudo guardar. Intenta de nuevo o contáctanos por WhatsApp.')
+    } else {
+      setGuardado(true)
+    }
   }
 
   return (
     <div className="cuenta-page">
       <h1>Mi cuenta</h1>
-      <p className="cuenta-email">{user.email}</p>
 
       <form className="cuenta-form" onSubmit={handleSubmit}>
+        <label>
+          Correo electrónico
+          <input type="email" value={user.email ?? ''} disabled />
+        </label>
         <label>
           Nombre completo
           <input value={form.nombre} onChange={setCampo('nombre')} />
@@ -74,6 +87,7 @@ export default function Cuenta() {
         </div>
 
         {guardado && <p className="cuenta-guardado">Cambios guardados.</p>}
+        {errorGuardado && <p className="cuenta-error">{errorGuardado}</p>}
 
         <button type="submit" className="btn btn-primary" disabled={guardando}>
           {guardando ? 'Guardando...' : 'Guardar cambios'}
