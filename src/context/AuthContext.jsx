@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import { supabase } from '../lib/supabaseClient'
+import { GOOGLE_LOGIN_ENABLED, POLITICA_VERSION } from '../lib/config'
 
 const AuthContext = createContext(null)
 
@@ -27,9 +28,17 @@ export function AuthProvider({ children }) {
       cargarPerfil(data.session?.user?.id).finally(() => setLoading(false))
     })
 
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, nuevaSesion) => {
+    const { data: listener } = supabase.auth.onAuthStateChange((event, nuevaSesion) => {
       setSession(nuevaSesion)
       cargarPerfil(nuevaSesion?.user?.id)
+      // Si el usuario acaba de entrar con Google, upsert del nombre en perfiles
+      if (GOOGLE_LOGIN_ENABLED && event === 'SIGNED_IN' && nuevaSesion?.user?.app_metadata?.provider === 'google') {
+        const u = nuevaSesion.user
+        const nombre = u.user_metadata?.full_name ?? u.user_metadata?.name ?? ''
+        if (nombre) {
+          supabase.from('perfiles').upsert({ id: u.id, nombre }, { onConflict: 'id', ignoreDuplicates: true })
+        }
+      }
     })
 
     return () => listener.subscription.unsubscribe()
@@ -39,7 +48,14 @@ export function AuthProvider({ children }) {
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
-      options: { data: { nombre } },
+      // Solo se llega aquí con la casilla de autorización marcada
+      options: {
+        data: {
+          nombre,
+          autorizacion_datos_en: new Date().toISOString(),
+          politica_version: POLITICA_VERSION,
+        },
+      },
     })
     if (error) throw error
     return data
@@ -65,6 +81,15 @@ export function AuthProvider({ children }) {
     }
   }
 
+  const signInWithGoogle = async (redirectTo) => {
+    if (!GOOGLE_LOGIN_ENABLED) return
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo: redirectTo ?? window.location.origin },
+    })
+    if (error) throw error
+  }
+
   const signOut = async () => {
     await supabase.auth.signOut()
   }
@@ -78,6 +103,7 @@ export function AuthProvider({ children }) {
     loading,
     signUp,
     signIn,
+    signInWithGoogle,
     signOut,
     refreshProfile,
   }

@@ -1,4 +1,5 @@
 import { supabase } from './supabaseClient'
+import { POLITICA_VERSION } from './config'
 
 export async function getTiendaConfig() {
   const { data, error } = await supabase
@@ -431,7 +432,10 @@ export async function crearPedido({
   recargoContraentrega = 0,
   estadoPago = 'pendiente',
   proveedorCotizacion = 'heka',
+  autorizacionDatosEn,
 }) {
+  if (!autorizacionDatosEn) throw new Error('Falta la autorización de datos personales')
+
   // Verificar stock de variantes antes de crear el pedido
   const varianteIds = [...new Set(items.map((i) => i.varianteId).filter(Boolean))]
   if (varianteIds.length > 0) {
@@ -486,6 +490,9 @@ export async function crearPedido({
     recargo_contraentrega: recargoContraentrega,
     estado_pedido: 'confirmado',
     estado_pago: estadoPago,
+    // La base reemplaza esta fecha por la hora del servidor
+    autorizacion_datos_en: autorizacionDatosEn,
+    politica_version: POLITICA_VERSION,
   })
 
   if (errorPedido) throw errorPedido

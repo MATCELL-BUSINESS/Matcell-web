@@ -6,6 +6,7 @@ import { useAuth } from '../context/AuthContext'
 import { crearPedido, getContraentregaConfig, calcularRecargoContraentrega } from '../lib/api'
 import { supabase } from '../lib/supabaseClient'
 import { formatCOP } from '../lib/format'
+import AutorizacionDatos from '../components/legal/AutorizacionDatos'
 import './Checkout.css'
 
 const PASOS = ['Datos', 'Envío', 'Pago']
@@ -139,6 +140,8 @@ export default function Checkout() {
   // ── Estado pago ───────────────────────────────────────────────────
   const [enviando, setEnviando] = useState(false)
   const [error, setError] = useState(null)
+  const [autorizado, setAutorizado] = useState(false)
+  const [faltaAutorizar, setFaltaAutorizar] = useState(false)
 
   useEffect(() => {
     getContraentregaConfig().then(setConfigContraentrega).catch(() => {})
@@ -255,6 +258,7 @@ export default function Checkout() {
   }
 
   const handleConfirmarContraentrega = async () => {
+    if (!autorizado) return setFaltaAutorizar(true)
     setEnviando(true)
     setError(null)
     try {
@@ -271,6 +275,7 @@ export default function Checkout() {
         recargoContraentrega: recargoContra,
         estadoPago: 'pendiente_contraentrega',
         proveedorCotizacion: proveedorUsado,
+        autorizacionDatosEn: new Date().toISOString(),
       })
 
       const lineas = items
@@ -302,6 +307,7 @@ export default function Checkout() {
   }
 
   const handlePagar = async () => {
+    if (!autorizado) return setFaltaAutorizar(true)
     setEnviando(true)
     setError(null)
 
@@ -317,6 +323,7 @@ export default function Checkout() {
         ciudadDane: ciudadDane ?? null,
         usuarioId: user?.id ?? null,
         proveedorCotizacion: proveedorUsado,
+        autorizacionDatosEn: new Date().toISOString(),
       })
     } catch (err) {
       console.error(err)
@@ -591,6 +598,8 @@ onError={(e) => { e.currentTarget.style.display = 'none' }}
               <span className="badge">Bancolombia BNPL</span>
             </div>
 
+            <AutorizacionDatos checked={autorizado} onChange={setAutorizado} mostrarError={faltaAutorizar} />
+
             {error && <p className="checkout-error">{error}</p>}
 
             <div className="checkout-form-actions">
@@ -628,6 +637,8 @@ onError={(e) => { e.currentTarget.style.display = 'none' }}
             <div className="contraentrega-aviso">
               <p>Pagarás <strong>{formatCOP(total)}</strong> en efectivo directamente al mensajero cuando llegue tu pedido.</p>
             </div>
+
+            <AutorizacionDatos checked={autorizado} onChange={setAutorizado} mostrarError={faltaAutorizar} />
 
             {error && <p className="checkout-error">{error}</p>}
 

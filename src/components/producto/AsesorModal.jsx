@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { FiX } from 'react-icons/fi'
 import { formatCOP } from '../../lib/format'
 import { useTiendaConfig } from '../../context/TiendaConfigContext'
+import AutorizacionDatos from '../legal/AutorizacionDatos'
+import { POLITICA_VERSION } from '../../lib/config'
 import './AsesorModal.css'
 
 export default function AsesorModal({ producto, precio, envio, onClose }) {
@@ -12,6 +14,9 @@ export default function AsesorModal({ producto, precio, envio, onClose }) {
     ciudad: '',
     correo: '',
   })
+
+  const [autorizado, setAutorizado] = useState(false)
+  const [faltaAutorizar, setFaltaAutorizar] = useState(false)
 
   const precioProducto = precio ?? producto.precio
   const costoEnvio = envio?.costo ?? 0
@@ -25,6 +30,7 @@ export default function AsesorModal({ producto, precio, envio, onClose }) {
   const handleSubmit = (e) => {
     e.preventDefault()
     if (!formValido) return
+    if (!autorizado) return setFaltaAutorizar(true)
 
     const lineas = [
       `Hola, quiero finalizar la compra de: ${producto.nombre}`,
@@ -37,6 +43,9 @@ export default function AsesorModal({ producto, precio, envio, onClose }) {
       `Ciudad: ${form.ciudad}`,
     ]
     if (form.correo.trim()) lineas.push(`Correo: ${form.correo}`)
+
+    const fecha = new Date().toLocaleString('es-CO', { timeZone: 'America/Bogota' })
+    lineas.push('', `Autorizo el tratamiento de mis datos personales (política ${POLITICA_VERSION}). Fecha: ${fecha}`)
 
     const mensaje = lineas.join('\n')
     window.open(
@@ -90,6 +99,8 @@ export default function AsesorModal({ producto, precio, envio, onClose }) {
             Correo (opcional)
             <input type="email" value={form.correo} onChange={setCampo('correo')} />
           </label>
+
+          <AutorizacionDatos checked={autorizado} onChange={setAutorizado} mostrarError={faltaAutorizar} />
 
           <button type="submit" className="btn btn-primary" disabled={!formValido}>
             Continuar por WhatsApp

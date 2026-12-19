@@ -1,0 +1,43 @@
+.autorizacion-datos {
+  text-align: left;
+}
+
+.autorizacion-fila {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+/* La clase repetida gana a los estilos de label/input de cada formulario */
+.autorizacion-datos.autorizacion-datos.autorizacion-datos input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin: 1px 0 0;
+  padding: 0;
+  accent-color: var(--color-naranja);
+  cursor: pointer;
+}
+
+div.autorizacion-datos.autorizacion-datos.autorizacion-datos label {
+  display: block;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #444;
+  cursor: pointer;
+}
+
+.autorizacion-datos a {
+  color: var(--color-naranja);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.autorizacion-error {
+  margin: 6px 0 0 28px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-naranja-profundo);
+}
